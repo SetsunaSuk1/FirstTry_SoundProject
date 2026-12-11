@@ -26,3 +26,14 @@
 - 实现了滤波参数的实时调整与可视化对比。并且加入了异常保护机制（防止参数超出奈奎斯特频率导致崩溃）。
 - 解决 Streamlit 状态刷新导致图表重复渲染的 Bug（使用 `st.empty()` 和 `plt.close()`）。
 ![网页界面](Streamlit_UI_1.png)
+
+## 2026-12-11 更新：引入无监督事件检测
+参考导师推荐的 `SSLUnsupDet` 开源项目，将基于**能量阈值（Energy-based thresholding）**和**波峰检测（Peak detection）**的算法引入了我的工具包。
+
+**新增功能：**
+- 新增 `auto_detect_clicks` 核心算法，使用 `scipy.signal.find_peaks` 自动检测 click 信号。
+- Web 界面新增“检测阈值”滑块，支持实时调整灵敏度并可视化检测结果。
+- 在波形图（红色竖线）和声谱图（红色倒三角）上实现了双重视觉验证。
+- 增加了异常保护机制，确保阈值极端时不崩溃。
+
+![自动检测结果](Detection_Result.png)
